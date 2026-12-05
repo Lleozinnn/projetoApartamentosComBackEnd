@@ -94,6 +94,16 @@ nav ul:nth-child(2) button:hover {
 nav ul:nth-child(1) button:hover {
     background-color: var(--text-muted);
 }
+nav ul a.paginaAtual button {
+    background-color: var(--brand-secondary);
+    color: var(--text-main);
+    font-weight: 700;
+}
+.dropdown-menu .paginaAtual {
+    background-color: var(--brand-primary);
+    color: var(--text-light);
+    font-weight: 700;
+}
 /* Estilização do rodapé do site */
 footer {
     background-color: var(--bg-dark);

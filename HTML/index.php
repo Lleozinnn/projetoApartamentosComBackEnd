@@ -11,44 +11,18 @@
 </head>
 
 <body>
-    <header>
-        <img src="../../assets/logo.png" alt="Logotipo Pinnacle Apartamentos">
-        <nav>
-            <ul>
-                <a href="index.html"><button>Início</button></a>
-                <a href="rental.html?preco=todos"><button>Imóveis</button></a>
-                <a href="about.html"><button>Sobre</button></a>
-                <a href="contact.html"><button>Contatos</button></a>
-            </ul>
-            <ul>
-                <a href="register.html"><button>Cadastro</button></a>
-                <a href="login.html"><button>Login</button></a>
-                <a href="apartment.html"><button>Restrito</button></a>
-            </ul>
-        </nav>
-        <div class="nav-item dropdown menu">
-            <img src="../assets/icons/menu.svg" alt="Seções" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="index.html">Início</a></li>
-            <li><a class="dropdown-item" href="rental.html?preco=todos">Imóveis</a></li>
-            <li><a class="dropdown-item" href="about.html">Sobre</a></li>
-            <li><a class="dropdown-item" href="contact.html">Contatos</a></li>
-            <li><a class="dropdown-item" href="about.html">Sobre</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="register.html">Cadastro</a></li>
-            <li><a class="dropdown-item" href="login.html">Login</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="rental.html?preco=todos">Área restrita</a></li>
-          </ul>
-        </div>
-    </header>
+    <?php
+    include "../PHP/config.php";
+    $paginaAtual = basename($_SERVER['PHP_SELF']);
+    mostrarHeader($paginaAtual);
+    ?>
     <main>
         <section id="hero">
             <article>
                 <h1>Pronto para encontrar seu novo lar?</h1>
                 <p>Insira as informações e buscaremos as melhores opções para você.</p>
             </article>
-            <form action="rental.html" method="get">
+            <form action="rental.php" method="get">
                 <select name="localidade" id="localidade" required>
                     <option value="" disabled selected>Escolha o Local</option>
                     <option value="Santa Teresa">Santa Teresa</option>
@@ -56,8 +30,8 @@
                 </select>
                 <select name="negociacao" id="sltNegociacao" required>
                     <option value="" disabled selected>Escolha a Negociação</option>
-                    <option value="venda">Comprar</option>
-                    <option value="aluguel">Alugar</option>
+                    <option value="VENDA">Comprar</option>
+                    <option value="ALUGUEL">Alugar</option>
                 </select>
                 <select name="preco" id="sltPreco" required>
                     <option value="todos"  selected>Todos</option>
@@ -65,7 +39,7 @@
                 <input type="submit" value="Buscar">
             </form>
             <a href="#beneficios">
-                <img src="../../assets/icons/seta-baixo.svg" alt="Ir para próxima seção">
+                <img src="../assets/icons/seta-baixo.svg" alt="Ir para próxima seção">
             </a>
 
         </section>
@@ -189,43 +163,9 @@
             </form>
         </section>
     </main>
-    <footer>
-        <img src="../assets/logo.png" alt="Logo Pinnacle apartamentos">
-        <section id="content">
-            <article class="redes">
-                <h3>Nos sigam em nossas redes sociais</h3>
-                <div>
-                    <img src="../assets/icons/facebook.svg" alt="Facebook">
-                    <p>Pinnacle Apartamentos</p>
-                </div>
-                <div>
-                    <img src="../assets/icons/youtube.svg" alt="Youtube">
-                    <p>@Pinnacle</p>
-                </div>
-                <div>
-                    <img src="../assets/icons/instagram.svg" alt="Instagram">
-                    <p>@Pinnacle</p>
-                </div>
-                <div>
-                    <img src="../assets/icons/github.svg" alt="GitHub">
-                    <p><a href="https://github.com/gabrielwestfal">Gabriel Westfal</a> | <a href="https://github.com/Lleozinnn">Leonardo Beling</a></p>
-                </div>
-            </article>
-            <article class="contato">
-                <h3>Contate-nos</h3>
-                <div>
-                    <img src="../assets/icons/phone-call.svg" alt="Telefone">
-                    <p>(27) 4002 - 8922</p>
-                </div>
-                <div>
-                    <img src="../assets/icons/mail.svg" alt="E-mail">
-                    <p>contato@pinnacle.com</p>
-                </div>
-            </article>
-        </section>
-        <p>© 2026 Pinnacle Apartamentos. Todos os direitos reservados.</p>
-    </footer>
-    <script src="../js/index.js"></script>
+    <?php
+    mostrarFooter();
+    ?>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>

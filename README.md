@@ -60,5 +60,5 @@ projetoApartamentos/
 ├── img/          # Imagens dos imóveis, ícones e recursos visuais
 ├── js/           # Lógica da aplicação, filtros, autenticação e Local Storage
 ├── pages/        # Páginas internas (detalhes, login e painel administrativo)
-├── index.html    # Página inicial e vitrine principal de apartamentos
+├── index.php     # Página inicial e vitrine principal de apartamentos
 └── README.md     # Documentação do projeto
