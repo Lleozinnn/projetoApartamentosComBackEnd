@@ -1,3 +1,48 @@
+<?php
+require_once "../PHP/sessao.php";
+require_once "../PHP/config.php";
+require_once "../PHP/conexao.php";
+require_once "../PHP/config.usuario.php";
+
+$paginaAtual = basename($_SERVER['PHP_SELF']);
+$mensagem = isset($_GET['mensagem']) ? $_GET['mensagem'] : '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (isset($_POST['cpf'], $_POST['senha'])
+        && $_POST['cpf'] !== ''
+        && $_POST['senha'] !== '') {
+        $usuario = buscarUsuarioPorCpf($conn, $_POST['cpf']);
+
+        if ($usuario && isset($usuario['senha']) && md5($_POST['senha']) === $usuario['senha']) {
+            $_SESSION['usuario'] = [
+                'cpf' => $usuario['cpf'],
+                'nome' => $usuario['nome'],
+                'nivel' => $usuario['nivel']
+            ];
+
+            if (isset($_SESSION['apartamento_pendente'])) {
+                $apartamentoId = $_SESSION['apartamento_pendente'];
+                unset($_SESSION['apartamento_pendente']);
+                header('Location: interesse-apartamento.php?id=' . urlencode($apartamentoId));
+                exit;
+            }
+
+            if ($usuario['nivel'] === 'ADMINISTRADOR') {
+                header('Location: apartment-list.php');
+            } else {
+                header('Location: rental.php?preco=todos');
+            }
+            exit;
+        }
+
+        $mensagem = $usuario === false
+            ? 'Não foi possível consultar sua conta. Tente novamente.'
+            : 'CPF ou senha incorretos.';
+    } else {
+        $mensagem = 'Informe o CPF e a senha.';
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -13,12 +58,15 @@
 
 <body>
     <?php
-    include "../PHP/config.php";
-    $paginaAtual = basename($_SERVER['PHP_SELF']);
     mostrarHeader($paginaAtual);
     ?>
     <main>
         <video src="../assets/videos/video_login.mp4" autoplay muted loop></video>
+        <?php if ($mensagem !== ''): ?>
+            <div class="login-alert alert alert-danger" role="alert">
+                <?php echo $mensagem; ?>
+            </div>
+        <?php endif; ?>
         <section>
             <img src="../assets/pictures/foto-login.jpg" alt="">
             <article>

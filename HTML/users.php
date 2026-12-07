@@ -1,3 +1,53 @@
+<?php
+require_once "../PHP/sessao.php";
+exigirAdministrador();
+require_once "../PHP/config.php";
+require_once "../PHP/conexao.php";
+require_once "../PHP/config.usuario.php";
+
+$paginaAtual = basename($_SERVER['PHP_SELF']);
+$usuarios = listarUsuarios($conn);
+
+if ($usuarios === false) {
+    die('Erro ao consultar usuários: ' . mysqli_error($conn));
+}
+
+$totalUsuarios = count($usuarios);
+$totalAdministradores = 0;
+$linhasUsuarios = '';
+
+foreach ($usuarios as $usuario) {
+    if ($usuario['nivel'] === 'ADMINISTRADOR') {
+        $totalAdministradores++;
+    }
+
+    $nome = $usuario['nome'];
+    $cpf = $usuario['cpf'];
+    $nivel = $usuario['nivel'];
+    $cpfUrl = $usuario['cpf'];
+
+    $linhasUsuarios .= '<tr>
+        <td>' . $nome . '</td>
+        <td>' . $cpf . '</td>
+        <td>' . $nivel . '</td>
+        <td>
+            <div class="admin-actions">
+                <a class="admin-action-button" href="user-edit.php?cpf=' . $cpfUrl . '">Editar</a>
+                <button class="admin-action-button admin-action-delete" type="button" disabled>Excluir</button>
+            </div>
+        </td>
+    </tr>';
+}
+
+if ($linhasUsuarios === '') {
+    $linhasUsuarios = '<tr>
+        <td class="admin-empty-state" colspan="4">
+            <strong>Nenhum usuário cadastrado</strong>
+            <p>Quando houver usuários cadastrados, eles aparecerão nesta lista.</p>
+        </td>
+    </tr>';
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -13,8 +63,6 @@
 
 <body>
     <?php
-    include "../PHP/config.php";
-    $paginaAtual = basename($_SERVER['PHP_SELF']);
     mostrarHeader($paginaAtual, true);
     ?>
     <main class="admin-page">
@@ -41,7 +89,7 @@
             <div class="admin-sidebar-footer">
                 <span class="admin-avatar">A</span>
                 <div class="admin-user-copy"><strong>Administrador</strong><small>Área de gestão</small></div>
-                <a class="admin-logout" href="login.php" aria-label="Sair" title="Sair">
+                <a class="admin-logout" href="logout.php" aria-label="Sair" title="Sair">
                     <img src="../assets/icons/logout.svg" alt="">
                 </a>
             </div>
@@ -60,15 +108,15 @@
             <div class="admin-stats" aria-label="Resumo de usuários">
                 <article class="admin-stat-card">
                     <span>Total de usuários</span>
-                    <strong>—</strong>
+                    <strong><?php echo $totalUsuarios; ?></strong>
                 </article>
                 <article class="admin-stat-card">
                     <span>Usuários</span>
-                    <strong>—</strong>
+                    <strong><?php echo $totalUsuarios - $totalAdministradores; ?></strong>
                 </article>
                 <article class="admin-stat-card">
                     <span>Administradores</span>
-                    <strong>—</strong>
+                    <strong><?php echo $totalAdministradores; ?></strong>
                 </article>
             </div>
 
@@ -76,7 +124,7 @@
                 <div class="admin-card-heading">
                     <div>
                         <h2>Lista de usuários</h2>
-                        <p>Prévia visual com dados ilustrativos. A listagem ainda não consulta o banco.</p>
+                        <p>Usuários do sistema.</p>
                     </div>
                     <label class="admin-search">
                         <span class="visually-hidden">Buscar usuário</span>
@@ -94,17 +142,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>Usuário exemplo</td>
-                                <td>000.000.000-00</td>
-                                <td>USUARIO</td>
-                                <td>
-                                    <div class="admin-actions">
-                                        <a class="admin-action-button" href="user-edit.php?cpf=00000000000">Editar</a>
-                                        <button class="admin-action-button admin-action-delete" type="button" disabled>Excluir</button>
-                                    </div>
-                                </td>
-                            </tr>
+                            <?php echo $linhasUsuarios; ?>
                         </tbody>
                     </table>
                 </div>

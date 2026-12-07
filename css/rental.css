@@ -1,16 +1,17 @@
-.card {
-    width: 350px;
+.rental-card {
+    width: 100%;
+    max-width: 350px;
     background: #fff;
     border-radius: 18px;
     overflow: hidden;
     box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
 }
 
-.card:hover {
+.rental-card:hover {
     transform: translateY(-5px);
 }
 
-.card img {
+.rental-card img {
     width: 100%;
     height: 220px;
     object-fit: cover;
@@ -30,7 +31,7 @@
     margin-bottom: 12px;
 }
 
-.card h2 {
+.rental-card h2 {
     font-size: 24px;
     color: #222;
     margin-bottom: 10px;
@@ -56,7 +57,9 @@
     font-weight: bold;
 }
 
-.card button {
+.rental-card button,
+.rental-contact {
+    display: block;
     width: 100%;
     margin-top: 20px;
     padding: 14px;
@@ -66,10 +69,14 @@
     color: #fff;
     cursor: pointer;
     font-size: 16px;
+    text-align: center;
+    text-decoration: none;
 }
 
-.card button:hover {
+.rental-card button:hover,
+.rental-contact:hover {
     background: #096736;
+    color: #fff;
 }
 
 main {
@@ -116,9 +123,11 @@ main article {
     margin: 0;
 }
 
-#outAp div {
-    width: 100%;
-    height: 100%;
+.empty-message {
+    grid-column: 1 / -1;
+    padding: 24px;
+    color: var(--text-muted);
+    text-align: center;
 }
 @media (max-width: 1150px) {
     #outAp {

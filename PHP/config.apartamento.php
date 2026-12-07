@@ -23,7 +23,7 @@ function listarApartamentos($conn)
 {
     $sql = "SELECT apartamento.id, apartamento.categoria, apartamento.numero,
                    apartamento.valor, apartamento.nome, apartamento.localidade,
-                   apartamento.tipo, apartamento.cpf_usuario,
+                   apartamento.tipo, apartamento.cpf_usuario, apartamento.disponibilidade,
                    usuario.nome AS nome_usuario,
                    (usuario.cpf IS NULL) AS pode_excluir
             FROM apartamento
@@ -47,7 +47,7 @@ function listarApartamentos($conn)
 // READ - Buscar um apartamento específico pelo ID
 function buscarApartamentoPorId($conn, $id)
 {
-    $sql = "SELECT id, categoria, numero, valor, nome, localidade, tipo, cpf_usuario
+    $sql = "SELECT id, categoria, numero, valor, nome, localidade, tipo, cpf_usuario, disponibilidade
             FROM apartamento
             WHERE id = ?";
     $stmt = mysqli_prepare($conn, $sql);
@@ -80,7 +80,8 @@ function atualizarApartamento($conn, $id, $categoria, $numero, $valor, $nome, $l
                 nome = ?,
                 localidade = ?,
                 tipo = ?,
-                cpf_usuario = ?
+                cpf_usuario = ?,
+                disponibilidade = IF(? IS NULL, 'DISPONIVEL', disponibilidade)
             WHERE id = ?";
     $stmt = mysqli_prepare($conn, $sql);
 
@@ -94,7 +95,7 @@ function atualizarApartamento($conn, $id, $categoria, $numero, $valor, $nome, $l
 
     mysqli_stmt_bind_param(
         $stmt,
-        "sidssssi",
+        "sidsssssi",
         $categoria,
         $numero,
         $valor,
@@ -102,12 +103,73 @@ function atualizarApartamento($conn, $id, $categoria, $numero, $valor, $nome, $l
         $localidade,
         $tipo,
         $cpfUsuario,
+        $cpfUsuario,
         $id
     );
     $resultado = mysqli_stmt_execute($stmt);
     mysqli_stmt_close($stmt);
 
     return $resultado;
+}
+
+// UPDATE - Associar um apartamento disponível ao usuário
+function reservarApartamento($conn, $id, $cpfUsuario)
+{
+    $sql = "UPDATE apartamento
+            SET cpf_usuario = ?,
+                disponibilidade = CASE
+                    WHEN tipo = 'ALUGUEL' THEN 'ALUGADO'
+                    ELSE 'RESERVADO'
+                END
+            WHERE id = ?
+                AND cpf_usuario IS NULL
+                AND disponibilidade = 'DISPONIVEL'";
+    $stmt = mysqli_prepare($conn, $sql);
+
+    if (!$stmt) {
+        return false;
+    }
+
+    mysqli_stmt_bind_param($stmt, "si", $cpfUsuario, $id);
+    $resultado = mysqli_stmt_execute($stmt) && mysqli_stmt_affected_rows($stmt) === 1;
+    mysqli_stmt_close($stmt);
+
+    return $resultado;
+}
+
+// READ - Listar apartamentos reservados pelo usuário
+function listarApartamentosDoUsuario($conn, $cpfUsuario)
+{
+    $sql = "SELECT id, categoria, numero, valor, nome, localidade, tipo, disponibilidade
+            FROM apartamento
+            WHERE cpf_usuario = ?
+                AND disponibilidade IN ('ALUGADO', 'RESERVADO')
+            ORDER BY id";
+    $stmt = mysqli_prepare($conn, $sql);
+
+    if (!$stmt) {
+        return false;
+    }
+
+    mysqli_stmt_bind_param($stmt, "s", $cpfUsuario);
+
+    if (!mysqli_stmt_execute($stmt)) {
+        mysqli_stmt_close($stmt);
+        return false;
+    }
+
+    $resultado = mysqli_stmt_get_result($stmt);
+    $apartamentos = [];
+
+    if ($resultado) {
+        while ($apartamento = mysqli_fetch_assoc($resultado)) {
+            $apartamentos[] = $apartamento;
+        }
+    }
+
+    mysqli_stmt_close($stmt);
+
+    return $apartamentos;
 }
 
 // DELETE - Remover um apartamento pelo ID

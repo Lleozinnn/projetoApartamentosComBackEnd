@@ -1,3 +1,4 @@
+<?php require_once "../PHP/sessao.php"; ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 

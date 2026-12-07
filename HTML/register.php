@@ -1,3 +1,35 @@
+<?php
+require_once "../PHP/sessao.php";
+require_once "../PHP/config.php";
+require_once "../PHP/conexao.php";
+require_once "../PHP/config.usuario.php";
+
+$paginaAtual = basename($_SERVER['PHP_SELF']);
+$mensagem = '';
+$tipoMensagem = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (isset($_POST['nome'], $_POST['cpf'], $_POST['senha'])
+        && $_POST['nome'] !== ''
+        && $_POST['cpf'] !== ''
+        && $_POST['senha'] !== '') {
+        $nome = $_POST['nome'];
+        $cpf = $_POST['cpf'];
+        $senha = md5($_POST['senha']);
+
+        if (criarUsuario($conn, $nome, $cpf, 'USUARIO', $senha)) {
+            $mensagem = 'Cadastro realizado com sucesso. Você já pode entrar.';
+            $tipoMensagem = 'success';
+        } else {
+            $mensagem = 'Não foi possível realizar o cadastro. Verifique se o CPF já está cadastrado.';
+            $tipoMensagem = 'danger';
+        }
+    } else {
+        $mensagem = 'Preencha todos os campos para realizar o cadastro.';
+        $tipoMensagem = 'danger';
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -13,8 +45,6 @@
 
 <body>
     <?php
-    include "../PHP/config.php";
-    $paginaAtual = basename($_SERVER['PHP_SELF']);
     mostrarHeader($paginaAtual);
     ?>
     <main>
@@ -26,6 +56,12 @@
                 <h1>Cadastre-se</h1>
                 <p>Preencha o formulário a seguir e realize seu cadastro em instantes</p>
             </article>
+
+            <?php if ($mensagem !== ''): ?>
+                <div class="alert alert-<?php echo $tipoMensagem; ?>" role="alert">
+                    <?php echo $mensagem; ?>
+                </div>
+            <?php endif; ?>
 
             <form method="post">
                 <fieldset class="personalData">

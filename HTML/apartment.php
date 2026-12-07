@@ -1,3 +1,16 @@
+<?php
+require_once "../PHP/sessao.php";
+exigirAdministrador();
+
+$opcoesCategoria = '<option value="" selected disabled>Selecione uma categoria</option>';
+$opcoesCategoria .= '<option value="COMUM">Comum</option>';
+$opcoesCategoria .= '<option value="LUXO">Luxo</option>';
+$opcoesCategoria .= '<option value="PREMIUM">Premium</option>';
+
+$opcoesTipo = '<option value="" selected disabled>Selecione o tipo</option>';
+$opcoesTipo .= '<option value="VENDA">Venda</option>';
+$opcoesTipo .= '<option value="ALUGUEL">Aluguel</option>';
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -41,7 +54,7 @@
             <div class="admin-sidebar-footer">
                 <span class="admin-avatar">A</span>
                 <div class="admin-user-copy"><strong>Administrador</strong><small>Área de gestão</small></div>
-                <a class="admin-logout" href="login.php" aria-label="Sair" title="Sair">
+                <a class="admin-logout" href="logout.php" aria-label="Sair" title="Sair">
                     <img src="../assets/icons/logout.svg" alt="">
                 </a>
             </div>
@@ -74,10 +87,7 @@
                     <div class="admin-field">
                         <label for="categoria">Categoria</label>
                         <select id="categoria" name="categoria" required>
-                            <option value="" selected disabled>Selecione uma categoria</option>
-                            <option value="COMUM">Comum</option>
-                            <option value="LUXO">Luxo</option>
-                            <option value="PREMIUM">Premium</option>
+                            <?php echo $opcoesCategoria; ?>
                         </select>
                     </div>
                     <div class="admin-field">
@@ -91,9 +101,7 @@
                     <div class="admin-field">
                         <label for="tipo">Tipo de negociação</label>
                         <select id="tipo" name="tipo" required>
-                            <option value="" selected disabled>Selecione o tipo</option>
-                            <option value="VENDA">Venda</option>
-                            <option value="ALUGUEL">Aluguel</option>
+                            <?php echo $opcoesTipo; ?>
                         </select>
                     </div>
                     <div class="admin-field admin-field-wide">

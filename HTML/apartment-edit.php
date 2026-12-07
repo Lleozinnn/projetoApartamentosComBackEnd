@@ -1,7 +1,10 @@
 <?php
+require_once "../PHP/sessao.php";
+exigirAdministrador();
 require_once "../PHP/config.php";
 require_once "../PHP/conexao.php";
 require_once "../PHP/config.apartamento.php";
+require_once "../PHP/config.usuario.php";
 
 $paginaAtual = basename($_SERVER['PHP_SELF']);
 $apartamentoId = isset($_GET['id']) ? $_GET['id'] : '';
@@ -23,6 +26,36 @@ if ($apartamento === null) {
     exit;
 }
 
+$usuarios = listarUsuarios($conn);
+
+if ($usuarios === false) {
+    header('Location: apartment-list.php?tipo=erro&mensagem=' . urlencode('Não foi possível consultar os usuários.'));
+    exit;
+}
+
+$opcaoSelecionada = $apartamento['cpf_usuario'] === null || $apartamento['cpf_usuario'] === ''
+    ? ' selected'
+    : '';
+$opcoesUsuarios = '<option value=""' . $opcaoSelecionada . '>Sem usuário associado</option>';
+
+foreach ($usuarios as $usuario) {
+    $opcaoSelecionada = $apartamento['cpf_usuario'] === $usuario['cpf'] ? ' selected' : '';
+    $opcoesUsuarios .= '<option value="' . $usuario['cpf'] . '"' . $opcaoSelecionada . '>'
+        . $usuario['nome'] . ' - ' . $usuario['cpf'] . '</option>';
+}
+
+$opcoesCategoria = '<option value="COMUM"'
+    . ($apartamento['categoria'] === 'COMUM' ? ' selected' : '') . '>Comum</option>';
+$opcoesCategoria .= '<option value="LUXO"'
+    . ($apartamento['categoria'] === 'LUXO' ? ' selected' : '') . '>Luxo</option>';
+$opcoesCategoria .= '<option value="PREMIUM"'
+    . ($apartamento['categoria'] === 'PREMIUM' ? ' selected' : '') . '>Premium</option>';
+
+$opcoesTipo = '<option value="VENDA"'
+    . ($apartamento['tipo'] === 'VENDA' ? ' selected' : '') . '>Venda</option>';
+$opcoesTipo .= '<option value="ALUGUEL"'
+    . ($apartamento['tipo'] === 'ALUGUEL' ? ' selected' : '') . '>Aluguel</option>';
+
 if (isset($_GET['acao']) && $_GET['acao'] === 'excluir') {
     if (!empty($apartamento['cpf_usuario'])) {
         header('Location: apartment-list.php?tipo=erro&mensagem=' . urlencode('Não foi possível excluir: o apartamento possui um usuário associado.'));
@@ -39,6 +72,13 @@ if (isset($_GET['acao']) && $_GET['acao'] === 'excluir') {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!isset($_POST['cpf_usuario'])
+        || $_POST['cpf_usuario'] !== ''
+            && !in_array($_POST['cpf_usuario'], array_column($usuarios, 'cpf'), true)) {
+        header('Location: apartment-list.php?tipo=erro&mensagem=' . urlencode('Selecione um usuário válido.'));
+        exit;
+    }
+
     if (atualizarApartamento(
         $conn,
         $apartamentoId,
@@ -99,7 +139,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="admin-sidebar-footer">
                 <span class="admin-avatar">A</span>
                 <div class="admin-user-copy"><strong>Administrador</strong><small>Área de gestão</small></div>
-                <a class="admin-logout" href="login.php" aria-label="Sair" title="Sair">
+                <a class="admin-logout" href="logout.php" aria-label="Sair" title="Sair">
                     <img src="../assets/icons/logout.svg" alt="">
                 </a>
             </div>
@@ -132,44 +172,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="admin-field admin-field-wide">
                         <label for="nome">Nome do apartamento</label>
                         <input type="text" id="nome" name="nome" maxlength="50"
-                            value="<?php echo htmlspecialchars($apartamento['nome'], ENT_QUOTES, 'UTF-8'); ?>" required>
+                            value="<?php echo $apartamento['nome']; ?>" required>
                     </div>
                     <div class="admin-field">
                         <label for="categoria">Categoria</label>
                         <select id="categoria" name="categoria" required>
-                            <option value="COMUM" <?php echo $apartamento['categoria'] === 'COMUM' ? 'selected' : ''; ?>>Comum</option>
-                            <option value="LUXO" <?php echo $apartamento['categoria'] === 'LUXO' ? 'selected' : ''; ?>>Luxo</option>
-                            <option value="PREMIUM" <?php echo $apartamento['categoria'] === 'PREMIUM' ? 'selected' : ''; ?>>Premium</option>
+                            <?php echo $opcoesCategoria; ?>
                         </select>
                     </div>
                     <div class="admin-field">
                         <label for="numero">Número do apartamento</label>
                         <input type="number" id="numero" name="numero" step="1"
-                            value="<?php echo htmlspecialchars($apartamento['numero'], ENT_QUOTES, 'UTF-8'); ?>" required>
+                            value="<?php echo $apartamento['numero']; ?>" required>
                     </div>
                     <div class="admin-field">
                         <label for="valor">Valor</label>
                         <input type="number" id="valor" name="valor" min="0" max="99999.99" step="0.01"
-                            value="<?php echo htmlspecialchars($apartamento['valor'], ENT_QUOTES, 'UTF-8'); ?>" required>
+                            value="<?php echo $apartamento['valor']; ?>" required>
                     </div>
                     <div class="admin-field">
                         <label for="tipo">Tipo de negociação</label>
                         <select id="tipo" name="tipo" required>
-                            <option value="VENDA" <?php echo $apartamento['tipo'] === 'VENDA' ? 'selected' : ''; ?>>Venda</option>
-                            <option value="ALUGUEL" <?php echo $apartamento['tipo'] === 'ALUGUEL' ? 'selected' : ''; ?>>Aluguel</option>
+                            <?php echo $opcoesTipo; ?>
                         </select>
                     </div>
                     <div class="admin-field admin-field-wide">
                         <label for="localidade">Localidade</label>
                         <input type="text" id="localidade" name="localidade" maxlength="100"
-                            value="<?php echo htmlspecialchars($apartamento['localidade'], ENT_QUOTES, 'UTF-8'); ?>" required>
+                            value="<?php echo $apartamento['localidade']; ?>" required>
                     </div>
                     <div class="admin-field admin-field-wide">
-                        <label for="cpf_usuario">CPF do usuário associado <span>(opcional)</span></label>
-                        <input type="text" id="cpf_usuario" name="cpf_usuario" inputmode="numeric"
-                            pattern="[0-9]{11}" maxlength="11" placeholder="11 dígitos, sem pontuação"
-                            value="<?php echo htmlspecialchars($apartamento['cpf_usuario'], ENT_QUOTES, 'UTF-8'); ?>">
-                        <small>Deixe em branco para remover a associação ao usuário.</small>
+                        <label for="cpf_usuario">Usuário associado <span>(opcional)</span></label>
+                        <select id="cpf_usuario" name="cpf_usuario">
+                            <?php echo $opcoesUsuarios; ?>
+                        </select>
+                        <small>Selecione um usuário ou deixe sem associação.</small>
                     </div>
                 </div>
 

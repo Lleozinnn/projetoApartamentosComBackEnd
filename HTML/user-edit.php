@@ -1,9 +1,61 @@
 <?php
-$cpfUsuario = filter_input(INPUT_GET, 'cpf', FILTER_UNSAFE_RAW);
-$cpfValido = is_string($cpfUsuario) && preg_match('/\A[0-9]{11}\z/', $cpfUsuario) === 1;
-if (!$cpfValido) {
-    http_response_code(400);
+$cpfUsuario = isset($_GET['cpf']) ? $_GET['cpf'] : '';
+$cpfValido = $cpfUsuario !== '';
+?>
+<?php
+require_once "../PHP/sessao.php";
+exigirAdministrador();
+require_once "../PHP/config.php";
+require_once "../PHP/conexao.php";
+require_once "../PHP/config.usuario.php";
+
+$paginaAtual = basename($_SERVER['PHP_SELF']);
+$mensagem = '';
+$tipoMensagem = '';
+$usuario = false;
+
+if ($cpfValido) {
+    $usuario = buscarUsuarioPorCpf($conn, $cpfUsuario);
+
+    if ($usuario === false) {
+        $mensagem = 'Não foi possível consultar o usuário.';
+        $tipoMensagem = 'danger';
+        $cpfValido = false;
+    } elseif ($usuario === null) {
+        $mensagem = 'Usuário não encontrado.';
+        $tipoMensagem = 'danger';
+        $cpfValido = false;
+    }
 }
+
+$nome = $usuario ? $usuario['nome'] : '';
+$nivel = $usuario ? $usuario['nivel'] : '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $cpfValido) {
+    if (isset($_POST['nome'], $_POST['nivel'], $_POST['senha'])
+        && $_POST['nome'] !== ''
+        && ($_POST['nivel'] === 'USUARIO' || $_POST['nivel'] === 'ADMINISTRADOR')) {
+        $nome = $_POST['nome'];
+        $nivel = $_POST['nivel'];
+        $senha = $_POST['senha'] !== '' ? md5($_POST['senha']) : '';
+
+        if (atualizarUsuario($conn, $cpfUsuario, $nome, $nivel, $senha)) {
+            $mensagem = 'Usuário atualizado com sucesso.';
+            $tipoMensagem = 'success';
+        } else {
+            $mensagem = 'Não foi possível atualizar o usuário.';
+            $tipoMensagem = 'danger';
+        }
+    } else {
+        $mensagem = 'Preencha o nome e selecione um nível de acesso válido.';
+        $tipoMensagem = 'danger';
+    }
+}
+
+$opcoesNivel = '<option value="USUARIO"'
+    . ($nivel === 'USUARIO' ? ' selected' : '') . '>Usuário</option>';
+$opcoesNivel .= '<option value="ADMINISTRADOR"'
+    . ($nivel === 'ADMINISTRADOR' ? ' selected' : '') . '>Administrador</option>';
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -20,8 +72,6 @@ if (!$cpfValido) {
 
 <body>
     <?php
-    include "../PHP/config.php";
-    $paginaAtual = basename($_SERVER['PHP_SELF']);
     mostrarHeader($paginaAtual, true);
     ?>
     <main class="admin-page">
@@ -48,7 +98,7 @@ if (!$cpfValido) {
             <div class="admin-sidebar-footer">
                 <span class="admin-avatar">A</span>
                 <div class="admin-user-copy"><strong>Administrador</strong><small>Área de gestão</small></div>
-                <a class="admin-logout" href="login.php" aria-label="Sair" title="Sair">
+                <a class="admin-logout" href="logout.php" aria-label="Sair" title="Sair">
                     <img src="../assets/icons/logout.svg" alt="">
                 </a>
             </div>
@@ -65,44 +115,49 @@ if (!$cpfValido) {
                 <a class="admin-button admin-button-secondary" href="users.php">Voltar à lista</a>
             </div>
 
+            <?php if ($mensagem !== ''): ?>
+                <div class="alert alert-<?php echo $tipoMensagem; ?>" role="alert">
+                    <?php echo $mensagem; ?>
+                </div>
+            <?php endif; ?>
+
             <form class="admin-card" method="post"
-                action="user-edit.php?cpf=<?php echo rawurlencode($cpfUsuario); ?>">
+                action="user-edit.php?cpf=<?php echo $cpfUsuario; ?>">
                 <div class="admin-card-heading">
                     <div>
                         <h2>Informações da conta</h2>
-                        <p>Dados ilustrativos da conta selecionada.</p>
+                        <p>Atualize as informações do usuário selecionado.</p>
                     </div>
-                    <span class="admin-badge">CPF: <?php echo htmlspecialchars($cpfUsuario, ENT_QUOTES, 'UTF-8'); ?></span>
+                    <span class="admin-badge">CPF: <?php echo $cpfUsuario; ?></span>
                 </div>
 
                 <div class="admin-form-grid">
                     <div class="admin-field admin-field-wide">
                         <label for="nome">Nome</label>
-                        <input id="nome" name="nome" type="text" maxlength="100" value="Usuário exemplo" required>
+                        <input id="nome" name="nome" type="text" maxlength="100" value="<?php echo $nome; ?>" required>
                     </div>
                     <div class="admin-field">
                         <label for="cpf">CPF</label>
                         <input id="cpf" name="cpf" type="text"
-                            value="<?php echo htmlspecialchars($cpfUsuario, ENT_QUOTES, 'UTF-8'); ?>" readonly>
+                            value="<?php echo $cpfUsuario; ?>" readonly>
                         <small>CPF ilustrativo. O CPF é a chave de identificação e não pode ser alterado aqui.</small>
                     </div>
                     <div class="admin-field">
                         <label for="nivel">Nível de acesso</label>
                         <select id="nivel" name="nivel" required>
-                            <option value="USUARIO" selected>Usuário</option>
-                            <option value="ADMINISTRADOR">Administrador</option>
+                            <?php echo $opcoesNivel; ?>
                         </select>
                     </div>
                     <div class="admin-field admin-field-wide">
                         <label for="senha">Nova senha (opcional)</label>
                         <input id="senha" name="senha" type="password" maxlength="50" minlength="5"
                             autocomplete="new-password" placeholder="Deixe vazio para manter a senha atual">
-                        <small>O tratamento seguro da senha será implementado junto ao backend.</small>
+                        <small>Deixe vazio para manter a senha atual.</small>
                     </div>
                 </div>
 
                 <div class="admin-note">
-                    Dados ilustrativos. As alterações ainda não são gravadas no banco de dados.
+                    As alterações serão salvas no banco de dados.
                 </div>
                 <div class="admin-form-actions">
                     <a class="admin-button admin-button-secondary" href="users.php">Cancelar</a>
@@ -112,7 +167,7 @@ if (!$cpfValido) {
             <?php else: ?>
             <section class="admin-card">
                 <div class="admin-note" role="alert">
-                    Não foi informado um CPF válido. Selecione um usuário na listagem para editá-lo.
+                    <?php echo $mensagem !== '' ? $mensagem : 'Selecione um usuário válido na listagem para editá-lo.'; ?>
                 </div>
                 <div class="admin-form-actions">
                     <a class="admin-button admin-button-primary" href="users.php">Voltar à lista</a>

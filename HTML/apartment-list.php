@@ -1,4 +1,6 @@
 <?php
+require_once "../PHP/sessao.php";
+exigirAdministrador();
 require_once "../PHP/config.php";
 require_once "../PHP/conexao.php";
 require_once "../PHP/config.apartamento.php";
@@ -7,7 +9,7 @@ $paginaAtual = basename($_SERVER['PHP_SELF']);
 $mensagem = '';
 $tipoMensagem = '';
 
-if (isset($_GET['tipo'], $_GET['mensagem']) && is_string($_GET['tipo']) && is_string($_GET['mensagem'])) {
+if (isset($_GET['tipo'], $_GET['mensagem'])) {
     if ($_GET['tipo'] === 'sucesso' || $_GET['tipo'] === 'erro') {
         $tipoMensagem = $_GET['tipo'];
         $mensagem = $_GET['mensagem'];
@@ -31,7 +33,7 @@ foreach ($apartamentos as $apartamento) {
     $tipo = $apartamento['tipo'];
     $localidade = $apartamento['localidade'];
     $valor = $apartamento['valor'];
-    $cpfUsuario = $apartamento['cpf_usuario'] ? '' : 'Não associado';
+    $cpfUsuario = $apartamento['cpf_usuario'] ? $apartamento['cpf_usuario'] : 'Não associado';
 
     if ($podeExcluir) {
         $botaoExcluir = '<a class="admin-action-button admin-action-delete" href="apartment-edit.php?acao=excluir&id=' . $id . '">Excluir</a>';
@@ -108,7 +110,7 @@ if ($linhasApartamentos === '') {
             <div class="admin-sidebar-footer">
                 <span class="admin-avatar">A</span>
                 <div class="admin-user-copy"><strong>Administrador</strong><small>Área de gestão</small></div>
-                <a class="admin-logout" href="login.php" aria-label="Sair" title="Sair">
+                <a class="admin-logout" href="logout.php" aria-label="Sair" title="Sair">
                     <img src="../assets/icons/logout.svg" alt="">
                 </a>
             </div>
@@ -128,7 +130,7 @@ if ($linhasApartamentos === '') {
                 <div id="mensagem-retorno"
                     class="alert alert-<?php echo $tipoMensagem === 'sucesso' ? 'success' : 'danger'; ?> alert-dismissible fade show"
                     role="alert">
-                    <?php echo htmlspecialchars($mensagem, ENT_QUOTES, 'UTF-8'); ?>
+                    <?php echo $mensagem; ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
                 </div>
             <?php endif; ?>

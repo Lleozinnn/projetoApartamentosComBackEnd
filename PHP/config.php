@@ -1,6 +1,12 @@
 <?php
 
-function mostrarHeader ($paginaAtual, $logado = false) {
+function mostrarHeader ($paginaAtual, $logado = null) {
+    if ($logado === null) {
+        $logado = isset($_SESSION['usuario']);
+    }
+    $administradorLogado = isset($_SESSION['usuario']['nivel'])
+        && $_SESSION['usuario']['nivel'] === 'ADMINISTRADOR';
+
     $header = '
         <header>
             <img src="../assets/logo.png" alt="Logotipo Pinnacle Apartamentos">
@@ -12,9 +18,11 @@ function mostrarHeader ($paginaAtual, $logado = false) {
                     '. criarLinkTopo("contact.php", $paginaAtual, "Contatos") .'
                 </ul>
                 <ul>
-                    '. criarLinkTopo("register.php", $paginaAtual, "Cadastro") .'
+                    '. (!$logado ? criarLinkTopo("register.php", $paginaAtual, "Cadastro") : "") .'
                     '. (!$logado ? criarLinkTopo("login.php", $paginaAtual, "Login") : "") .'
-                    '. ($logado ? criarLinkTopo("apartment-list.php", $paginaAtual, "Restrito") : "") .'
+                    '. ($logado ? criarLinkTopo("meus-apartamentos.php", $paginaAtual, "Meus apartamentos") : "") .'
+                    '. ($administradorLogado ? criarLinkTopo("apartment-list.php", $paginaAtual, "Restrito") : "") .'
+                    '. ($logado ? criarLinkTopo("logout.php", $paginaAtual, "Sair") : "") .'
                 </ul>
             </nav>
             <div class="nav-item dropdown menu">
@@ -25,10 +33,12 @@ function mostrarHeader ($paginaAtual, $logado = false) {
                 <li>'. criarLinkTopo("about.php", $paginaAtual, "Sobre", true) .'</li>
                 <li>'. criarLinkTopo("contact.php", $paginaAtual, "Contatos", true) .'</li>
                 <li><hr class="dropdown-divider"></li>
-                <li>'. criarLinkTopo("register.php", $paginaAtual, "Cadastro", true) .'</li>
-                <li>'. criarLinkTopo("login.php", $paginaAtual, "Login", true) .'</li>
+                '. (!$logado ? '<li>'. criarLinkTopo("register.php", $paginaAtual, "Cadastro", true) .'</li>' : "") .'
+                '. (!$logado ? '<li>'. criarLinkTopo("login.php", $paginaAtual, "Login", true) .'</li>' : "") .'
                 <li><hr class="dropdown-divider"></li>
-                '. ($logado ? '<li>'. criarLinkTopo("apartment-list.php", $paginaAtual, "Restrito", true) .'</li>' : "") .'
+                '. ($logado ? '<li>'. criarLinkTopo("meus-apartamentos.php", $paginaAtual, "Meus apartamentos", true) .'</li>' : "") .'
+                '. ($administradorLogado ? '<li>'. criarLinkTopo("apartment-list.php", $paginaAtual, "Restrito", true) .'</li>' : "") .'
+                '. ($logado ? '<li>'. criarLinkTopo("logout.php", $paginaAtual, "Sair", true) .'</li>' : "") .'
             </ul>
             </div>
         </header>

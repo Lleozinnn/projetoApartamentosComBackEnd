@@ -1,3 +1,16 @@
+<?php
+require_once "../PHP/sessao.php";
+
+$opcoesLocalidade = '<option value="" disabled selected>Escolha o Local</option>';
+$opcoesLocalidade .= '<option value="Santa Teresa">Santa Teresa</option>';
+$opcoesLocalidade .= '<option value="Santa Maria de Jetibá">Santa Maria de Jetibá</option>';
+
+$opcoesNegociacao = '<option value="" disabled selected>Escolha a Negociação</option>';
+$opcoesNegociacao .= '<option value="VENDA">Comprar</option>';
+$opcoesNegociacao .= '<option value="ALUGUEL">Alugar</option>';
+
+$opcoesPreco = '<option value="todos" selected>Todos</option>';
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -24,17 +37,13 @@
             </article>
             <form action="rental.php" method="get">
                 <select name="localidade" id="localidade" required>
-                    <option value="" disabled selected>Escolha o Local</option>
-                    <option value="Santa Teresa">Santa Teresa</option>
-                    <option value="Santa Maria de Jetibá">Santa Maria de Jetibá</option>
+                    <?php echo $opcoesLocalidade; ?>
                 </select>
                 <select name="negociacao" id="sltNegociacao" required>
-                    <option value="" disabled selected>Escolha a Negociação</option>
-                    <option value="VENDA">Comprar</option>
-                    <option value="ALUGUEL">Alugar</option>
+                    <?php echo $opcoesNegociacao; ?>
                 </select>
                 <select name="preco" id="sltPreco" required>
-                    <option value="todos"  selected>Todos</option>
+                    <?php echo $opcoesPreco; ?>
                 </select>
                 <input type="submit" value="Buscar">
             </form>
