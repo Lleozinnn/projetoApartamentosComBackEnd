@@ -58,7 +58,7 @@
             <article class="card">
                 <h2 id="projeto">Sobre o Projeto</h2>
                 <p>
-                    O site Apartamentos Pinnacle foi criado para facilitar a escolha
+                    O site Habitare Apartamentos foi criado para facilitar a escolha
                     do apartamento ideal e ajudar usuários na busca por imóveis.
                 </p>
                 <p>

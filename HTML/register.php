@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <video src="../assets/videos/jardim_cadastro.mp4" muted autoplay loop></video>
         <section>
-            <img src="../assets/pictures/jardim_cadastro.jpg" alt="Pinnacle Apartament">
+            <img src="../assets/pictures/jardim_cadastro.jpg" alt="Habitare Apartamentos">
             <article>
                 <h1>Cadastre-se</h1>
                 <p>Preencha o formulário a seguir e realize seu cadastro em instantes</p>
@@ -95,7 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                 </fieldset>
                 <button type="submit">Cadastrar</button>
-                <a href="login.php">Já tenho a conta Pinnacle</a>
+                <a href="login.php">Já tenho a conta Habitare</a>
                 
             </form>
         </section>

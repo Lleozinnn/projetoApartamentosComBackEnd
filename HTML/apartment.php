@@ -88,7 +88,7 @@ foreach ($usuarios as $usuario) {
         <aside class="admin-sidebar" aria-label="Navegação administrativa">
             <a class="admin-brand" href="apartment-list.php">
                 <span class="admin-brand-mark">P</span>
-                <span class="admin-brand-name">Pinnacle <small>Painel administrativo</small></span>
+                <span class="admin-brand-name">Habitare <small>Painel administrativo</small></span>
             </a>
             <p class="admin-nav-label">Gerenciamento</p>
             <nav class="admin-nav">

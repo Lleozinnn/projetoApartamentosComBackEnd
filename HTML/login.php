@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/estiloGlobal.css">
     <link rel="stylesheet" href="../css/login.css">
-    <title>Entrar na conta Pinnacle</title>
+    <title>Entrar na conta Habitare</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <img src="../assets/pictures/foto-login.jpg" alt="">
             <article>
                 <h1>Log-in</h1>
-                <p>Entre com sua conta Pinnacle para prosseguir com a locação</p>
+                <p>Entre com sua conta Habitare para prosseguir com a locação</p>
             </article>
 
             <form method="post">
@@ -82,11 +82,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
                 <div>
                     <label for="senha">Senha:</label>
-                    <input type="password" placeholder="Informe sua senha Pinnacle" required
+                    <input type="password" placeholder="Informe sua senha Habitare" required
                         name="senha" id="senha">
                 </div>
                 <button type="submit">Entrar</button>
-                <a href="register.php">Não possuo a conta Pinnacle</a>
+                <a href="register.php">Não possuo a conta Habitare</a>
             </form>
         </section>
 

@@ -9,7 +9,7 @@ function mostrarHeader ($paginaAtual, $logado = null) {
 
     $header = '
         <header>
-            <img src="../assets/logo.png" alt="Logotipo Pinnacle Apartamentos">
+            <img src="../assets/logo.png" alt="Logotipo Habitare Apartamentos">
             <nav>
                 <ul>
                     '. criarLinkTopo("index.php", $paginaAtual, "Início") .'
@@ -49,21 +49,21 @@ function mostrarHeader ($paginaAtual, $logado = null) {
 function mostrarFooter() {
     $footer = '
         <footer>
-            <img src="../assets/logo.png" alt="Logo Pinnacle apartamentos">
+            <img src="../assets/logo.png" alt="Logo Habitare apartamentos">
             <section id="content">
                 <article class="redes">
                     <h3>Nos sigam em nossas redes sociais</h3>
                     <div>
                         <img src="../assets/icons/facebook.svg" alt="Facebook">
-                        <p>Pinnacle Apartamentos</p>
+                        <p>Habitare Apartamentos</p>
                     </div>
                     <div>
                         <img src="../assets/icons/youtube.svg" alt="Youtube">
-                        <p>@Pinnacle</p>
+                        <p>@Habitare</p>
                     </div>
                     <div>
                         <img src="../assets/icons/instagram.svg" alt="Instagram">
-                        <p>@Pinnacle</p>
+                        <p>@Habitare</p>
                     </div>
                     <div>
                         <img src="../assets/icons/github.svg" alt="GitHub">
@@ -78,11 +78,11 @@ function mostrarFooter() {
                     </div>
                     <div>
                         <img src="../assets/icons/mail.svg" alt="E-mail">
-                        <p>contato@pinnacle.com</p>
+                        <p>contato@habitare.com</p>
                     </div>
                 </article>
             </section>
-            <p>© 2026 Pinnacle Apartamentos. Todos os direitos reservados.</p>
+            <p>© 2026 Habitare Apartamentos. Todos os direitos reservados.</p>
         </footer>
     ';
     echo $footer;

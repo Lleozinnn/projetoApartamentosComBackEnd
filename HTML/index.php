@@ -1,15 +1,5 @@
 <?php
 require_once "../PHP/sessao.php";
-
-$opcoesLocalidade = '<option value="" disabled selected>Escolha o Local</option>';
-$opcoesLocalidade .= '<option value="Santa Teresa">Santa Teresa</option>';
-$opcoesLocalidade .= '<option value="Santa Maria de Jetibá">Santa Maria de Jetibá</option>';
-
-$opcoesNegociacao = '<option value="" disabled selected>Escolha a Negociação</option>';
-$opcoesNegociacao .= '<option value="VENDA">Comprar</option>';
-$opcoesNegociacao .= '<option value="ALUGUEL">Alugar</option>';
-
-$opcoesPreco = '<option value="todos" selected>Todos</option>';
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -19,7 +9,7 @@ $opcoesPreco = '<option value="todos" selected>Todos</option>';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/estiloGlobal.css">
     <link rel="stylesheet" href="../css/index.css">
-    <title>Pinnacle Apartamentos</title>
+    <title>Habitare Apartamentos</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
 
@@ -33,19 +23,10 @@ $opcoesPreco = '<option value="todos" selected>Todos</option>';
         <section id="hero">
             <article>
                 <h1>Pronto para encontrar seu novo lar?</h1>
-                <p>Insira as informações e buscaremos as melhores opções para você.</p>
+                <p>Confira os apartamentos disponíveis para você.</p>
             </article>
             <form action="rental.php" method="get">
-                <select name="localidade" id="localidade" required>
-                    <?php echo $opcoesLocalidade; ?>
-                </select>
-                <select name="negociacao" id="sltNegociacao" required>
-                    <?php echo $opcoesNegociacao; ?>
-                </select>
-                <select name="preco" id="sltPreco" required>
-                    <?php echo $opcoesPreco; ?>
-                </select>
-                <input type="submit" value="Buscar">
+                <input type="submit" value="Ver imóveis">
             </form>
             <a href="#beneficios">
                 <img src="../assets/icons/seta-baixo.svg" alt="Ir para próxima seção">
@@ -55,7 +36,7 @@ $opcoesPreco = '<option value="todos" selected>Todos</option>';
 
         <!-- Benefícios -->
         <section id="beneficios">
-            <h2>Por que escolher a Pinnacle?</h2>
+            <h2>Por que escolher a Habitare?</h2>
             <div>
                 <article>
                     <img src="../assets/pictures/card1.jpg"
@@ -86,7 +67,7 @@ $opcoesPreco = '<option value="todos" selected>Todos</option>';
 
         <!-- Sobre -->
         <section id="sobre">
-            <h2>Sobre a Pinnacle</h2>
+            <h2>Sobre a Habitare</h2>
             <div>
                 <article>
                     <h3>Excelência</h3>

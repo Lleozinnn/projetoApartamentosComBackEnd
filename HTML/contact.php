@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/estiloGlobal.css">
     <link rel="stylesheet" href="../css/contact.css">
-    <title>Time Pinnacle</title>
+    <title>Time Habitare</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
@@ -38,7 +38,7 @@
                 <div>
                     
                     <p><strong>Telefone gratuito:</strong><a href="tel:+55270800123321" title="Clique para ligar">0800 123 321</a></p>
-                    <p><strong>E-mail:</strong> contato@Pinnacle.com</p>
+                    <p><strong>E-mail:</strong> contato@habitare.com</p>
                     <p><strong>Chat:</strong> <a href="#" title="Clique para conversar">Abrir Chat</a></p>
                     <p><strong>WhatsApp:</strong> <a href="https://wa.me/552740028922" title="Clique para ir ao Whatsapp">(27) 4002-8922</a></p>
                 </div>
@@ -48,10 +48,10 @@
                 <img src="../assets/gif/person.gif" alt="gif Pessoas Animada">
                 <h2>Estamos nas redes!</h2>
                 <div>
-                    <p><strong>Instagram:</strong> @PinnacleApartamentos</p>
-                    <p><strong>Facebook:</strong> Pinnacle Apartamentos</p>
-                    <p><strong>X:</strong> @PinnacleApartamentos</p>
-                    <p><strong>YouTube:</strong> Pinnacle Apartamentos</p>
+                    <p><strong>Instagram:</strong> @HabitareApartamentos</p>
+                    <p><strong>Facebook:</strong> Habitare Apartamentos</p>
+                    <p><strong>X:</strong> @HabitareApartamentos</p>
+                    <p><strong>YouTube:</strong> Habitare Apartamentos</p>
                 </div>
 
             </article>

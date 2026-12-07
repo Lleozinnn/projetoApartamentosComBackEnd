@@ -67,7 +67,7 @@ $opcoesNivel .= '<option value="ADMINISTRADOR"'
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="../css/estiloGlobal.css">
     <link rel="stylesheet" href="../css/admin.css">
-    <title>Editar usuário | Pinnacle</title>
+    <title>Editar usuário | Habitare</title>
 </head>
 
 <body>
@@ -78,7 +78,7 @@ $opcoesNivel .= '<option value="ADMINISTRADOR"'
         <aside class="admin-sidebar" aria-label="Navegação administrativa">
             <a class="admin-brand" href="apartment-list.php">
                 <span class="admin-brand-mark">P</span>
-                <span class="admin-brand-name">Pinnacle <small>Painel administrativo</small></span>
+                <span class="admin-brand-name">Habitare <small>Painel administrativo</small></span>
             </a>
             <p class="admin-nav-label">Gerenciamento</p>
             <nav class="admin-nav">
