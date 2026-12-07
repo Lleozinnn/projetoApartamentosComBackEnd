@@ -41,6 +41,19 @@ function buscarUsuarioPorCpf($conn, $cpf)
     return mysqli_fetch_assoc($resultado);
 }
 
+// Verifica se o CPF já pertence a um usuário cadastrado.
+function verificarCpfCadastrado($conn, $cpf)
+{
+    $sql = "SELECT cpf FROM usuario WHERE cpf = '$cpf'";
+    $resultado = mysqli_query($conn, $sql);
+
+    if (!$resultado) {
+        return null;
+    }
+
+    return mysqli_num_rows($resultado) > 0;
+}
+
 // UPDATE - Atualizar os dados de um usuário pelo CPF
 function atualizarUsuario($conn, $cpf, $nome, $nivel, $senha = '')
 {

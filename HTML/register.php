@@ -16,12 +16,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $nome = $_POST['nome'];
         $cpf = $_POST['cpf'];
         $senha = md5($_POST['senha']);
+        $cpfCadastrado = verificarCpfCadastrado($conn, $cpf);
 
-        if (criarUsuario($conn, $nome, $cpf, 'USUARIO', $senha)) {
+        if ($cpfCadastrado === null) {
+            $mensagem = 'Não foi possível verificar o CPF. Tente novamente.';
+            $tipoMensagem = 'danger';
+        } elseif ($cpfCadastrado) {
+            $mensagem = 'Este CPF já está cadastrado. Faça login ou informe outro CPF.';
+            $tipoMensagem = 'danger';
+        } elseif (criarUsuario($conn, $nome, $cpf, 'USUARIO', $senha)) {
             $mensagem = 'Cadastro realizado com sucesso. Você já pode entrar.';
             $tipoMensagem = 'success';
         } else {
-            $mensagem = 'Não foi possível realizar o cadastro. Verifique se o CPF já está cadastrado.';
+            $mensagem = 'Não foi possível realizar o cadastro. Tente novamente.';
             $tipoMensagem = 'danger';
         }
     } else {
