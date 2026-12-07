@@ -126,30 +126,6 @@
     font-size: 0.82rem;
 }
 
-.admin-logout {
-    flex: none;
-    width: 36px;
-    height: 36px;
-    display: grid;
-    place-items: center;
-    margin-left: auto;
-    border-radius: 10px;
-    background: #ffffff14;
-    transition: background-color 160ms ease, transform 160ms ease;
-}
-
-.admin-logout:hover,
-.admin-logout:focus-visible {
-    background: #a53d30;
-    transform: translateY(-1px);
-}
-
-.admin-logout img {
-    display: block;
-    width: 18px;
-    height: 18px;
-}
-
 .admin-sidebar-footer small {
     color: #b8c5b4;
 }
@@ -358,22 +334,6 @@
     border-top: 1px solid var(--border-color);
 }
 
-.admin-search {
-    display: block;
-    width: min(100%, 300px);
-}
-
-.admin-search input {
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 42px;
-    padding: 9px 12px;
-    border: 1px solid var(--border-color);
-    border-radius: 11px;
-    background: #fff;
-    font: inherit;
-}
-
 .admin-table-wrap {
     overflow-x: auto;
 }
@@ -540,7 +500,4 @@
         flex-direction: column;
     }
 
-    .admin-search {
-        width: 100%;
-    }
 }

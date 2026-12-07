@@ -125,9 +125,6 @@ if ($linhasUsuarios === '') {
             <div class="admin-sidebar-footer">
                 <span class="admin-avatar">A</span>
                 <div class="admin-user-copy"><strong>Administrador</strong><small>Área de gestão</small></div>
-                <a class="admin-logout" href="logout.php" aria-label="Sair" title="Sair">
-                    <img src="../assets/icons/logout.svg" alt="">
-                </a>
             </div>
         </aside>
 
@@ -168,10 +165,6 @@ if ($linhasUsuarios === '') {
                         <h2>Lista de usuários</h2>
                         <p>Usuários do sistema.</p>
                     </div>
-                    <label class="admin-search">
-                        <span class="visually-hidden">Buscar usuário</span>
-                        <input type="search" placeholder="Buscar por nome ou CPF" disabled>
-                    </label>
                 </div>
                 <div class="admin-table-wrap">
                     <table class="admin-table">

@@ -118,9 +118,6 @@ if ($linhasApartamentos === '') {
             <div class="admin-sidebar-footer">
                 <span class="admin-avatar">A</span>
                 <div class="admin-user-copy"><strong>Administrador</strong><small>Área de gestão</small></div>
-                <a class="admin-logout" href="logout.php" aria-label="Sair" title="Sair">
-                    <img src="../assets/icons/logout.svg" alt="">
-                </a>
             </div>
         </aside>
 
@@ -152,10 +149,6 @@ if ($linhasApartamentos === '') {
                         <h2>Lista de apartamentos</h2>
                         <p>Imóveis cadastrados no banco de dados.</p>
                     </div>
-                    <label class="admin-search">
-                        <span class="visually-hidden">Buscar apartamento</span>
-                        <input type="search" placeholder="Buscar por nome ou localidade" disabled>
-                    </label>
                 </div>
                 <div class="admin-table-wrap">
                     <table class="admin-table">
