@@ -20,7 +20,7 @@ function mostrarHeader ($paginaAtual, $logado = null) {
                 <ul>
                     '. (!$logado ? criarLinkTopo("register.php", $paginaAtual, "Cadastro") : "") .'
                     '. (!$logado ? criarLinkTopo("login.php", $paginaAtual, "Login") : "") .'
-                    '. ($logado ? criarLinkTopo("meus-apartamentos.php", $paginaAtual, "Meus apartamentos") : "") .'
+                    '. ($logado ? criarLinkTopo("meus-apartamentos.php", $paginaAtual, "Meus Ap's") : "") .'
                     '. ($administradorLogado ? criarLinkTopo("apartment-list.php", $paginaAtual, "Restrito") : "") .'
                     '. ($logado ? criarLinkTopo("logout.php", $paginaAtual, "Sair") : "") .'
                 </ul>
@@ -36,7 +36,7 @@ function mostrarHeader ($paginaAtual, $logado = null) {
                 '. (!$logado ? '<li>'. criarLinkTopo("register.php", $paginaAtual, "Cadastro", true) .'</li>' : "") .'
                 '. (!$logado ? '<li>'. criarLinkTopo("login.php", $paginaAtual, "Login", true) .'</li>' : "") .'
                 <li><hr class="dropdown-divider"></li>
-                '. ($logado ? '<li>'. criarLinkTopo("meus-apartamentos.php", $paginaAtual, "Meus apartamentos", true) .'</li>' : "") .'
+                '. ($logado ? '<li>'. criarLinkTopo("meus-apartamentos.php", $paginaAtual, "Meus Ap's", true) .'</li>' : "") .'
                 '. ($administradorLogado ? '<li>'. criarLinkTopo("apartment-list.php", $paginaAtual, "Restrito", true) .'</li>' : "") .'
                 '. ($logado ? '<li>'. criarLinkTopo("logout.php", $paginaAtual, "Sair", true) .'</li>' : "") .'
             </ul>
@@ -89,8 +89,8 @@ function mostrarFooter() {
 }
 
 function criarLinkTopo($pagina, $paginaAtual, $textoLink, $dropdown = false) {
-    $paginaPath = parse_url($pagina, PHP_URL_PATH);
-    $paginaAtualPath = parse_url($paginaAtual, PHP_URL_PATH);
+    $paginaPath = explode('?', $pagina, 2)[0];
+    $paginaAtualPath = explode('?', $paginaAtual, 2)[0];
     $paginaAtiva = basename($paginaPath) === basename($paginaAtualPath);
 
     if ($dropdown) {

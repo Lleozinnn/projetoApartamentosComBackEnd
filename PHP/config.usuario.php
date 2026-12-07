@@ -3,18 +3,10 @@
 // CREATE - Cadastrar um novo usuário
 function criarUsuario($conn, $nome, $cpf, $nivel, $senha)
 {
-    $sql = "INSERT INTO usuario (nome, cpf, nivel, senha) VALUES (?, ?, ?, ?)";
-    $stmt = mysqli_prepare($conn, $sql);
+    $sql = "INSERT INTO usuario (nome, cpf, nivel, senha)
+            VALUES ('$nome', '$cpf', '$nivel', '$senha')";
 
-    if (!$stmt) {
-        return false;
-    }
-
-    mysqli_stmt_bind_param($stmt, "ssss", $nome, $cpf, $nivel, $senha);
-    $resultado = mysqli_stmt_execute($stmt);
-    mysqli_stmt_close($stmt);
-
-    return $resultado;
+    return mysqli_query($conn, $sql);
 }
 
 // READ - Listar todos os usuários
@@ -39,25 +31,14 @@ function listarUsuarios($conn)
 // READ - Buscar um usuário específico pelo CPF
 function buscarUsuarioPorCpf($conn, $cpf)
 {
-    $sql = "SELECT nome, cpf, nivel, senha FROM usuario WHERE cpf = ?";
-    $stmt = mysqli_prepare($conn, $sql);
+    $sql = "SELECT nome, cpf, nivel, senha FROM usuario WHERE cpf = '$cpf'";
+    $resultado = mysqli_query($conn, $sql);
 
-    if (!$stmt) {
+    if (!$resultado) {
         return false;
     }
 
-    mysqli_stmt_bind_param($stmt, "s", $cpf);
-
-    if (!mysqli_stmt_execute($stmt)) {
-        mysqli_stmt_close($stmt);
-        return false;
-    }
-
-    $resultado = mysqli_stmt_get_result($stmt);
-    $usuario = $resultado ? mysqli_fetch_assoc($resultado) : false;
-    mysqli_stmt_close($stmt);
-
-    return $usuario;
+    return mysqli_fetch_assoc($resultado);
 }
 
 // UPDATE - Atualizar os dados de um usuário pelo CPF
@@ -65,41 +46,54 @@ function atualizarUsuario($conn, $cpf, $nome, $nivel, $senha = '')
 {
     if ($senha !== '') {
         $sql = "UPDATE usuario
-                SET nome = ?,
-                    nivel = ?,
-                    senha = ?
-                WHERE cpf = ?";
-        $stmt = mysqli_prepare($conn, $sql);
-
-        if (!$stmt) {
-            return false;
-        }
-
-        mysqli_stmt_bind_param($stmt, "ssss", $nome, $nivel, $senha, $cpf);
+                SET nome = '$nome',
+                    nivel = '$nivel',
+                    senha = '$senha'
+                WHERE cpf = '$cpf'";
     } else {
         $sql = "UPDATE usuario
-                SET nome = ?,
-                    nivel = ?
-                WHERE cpf = ?";
-        $stmt = mysqli_prepare($conn, $sql);
-
-        if (!$stmt) {
-            return false;
-        }
-
-        mysqli_stmt_bind_param($stmt, "sss", $nome, $nivel, $cpf);
+                SET nome = '$nome',
+                    nivel = '$nivel'
+                WHERE cpf = '$cpf'";
     }
 
-    $resultado = mysqli_stmt_execute($stmt);
-    mysqli_stmt_close($stmt);
-
-    return $resultado;
+    return mysqli_query($conn, $sql);
 }
 
 // DELETE - Remover um usuário pelo CPF
 function deletarUsuario($conn, $cpf)
 {
-    $sql = "DELETE FROM usuario WHERE cpf = '$cpf'";
+    try {
+        if (!mysqli_query($conn, 'START TRANSACTION')) {
+            return false;
+        }
 
-    return mysqli_query($conn, $sql);
+        $sql = "UPDATE apartamento
+                SET cpf_usuario = NULL,
+                    disponibilidade = 'DISPONIVEL'
+                WHERE cpf_usuario = '$cpf'";
+
+        if (!mysqli_query($conn, $sql)) {
+            mysqli_query($conn, 'ROLLBACK');
+            return false;
+        }
+
+        $sql = "DELETE FROM usuario WHERE cpf = '$cpf'";
+        $resultado = mysqli_query($conn, $sql);
+
+        if (!$resultado || mysqli_affected_rows($conn) !== 1) {
+            mysqli_query($conn, 'ROLLBACK');
+            return false;
+        }
+
+        if (!mysqli_query($conn, 'COMMIT')) {
+            mysqli_query($conn, 'ROLLBACK');
+            return false;
+        }
+    } catch (mysqli_sql_exception $erro) {
+        mysqli_query($conn, 'ROLLBACK');
+        return false;
+    }
+
+    return true;
 }

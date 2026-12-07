@@ -5,7 +5,6 @@ $usuarioBanco = 'root';
 $senhaBanco = '0000';
 $nomeBanco = 'belingApartamentos';
 
-mysqli_report(MYSQLI_REPORT_OFF);
 $conn = mysqli_connect($host, $usuarioBanco, $senhaBanco, $nomeBanco);
 
 if (!$conn) {

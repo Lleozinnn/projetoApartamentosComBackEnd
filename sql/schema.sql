@@ -29,8 +29,15 @@ create table if not exists apartamento (
     constraint chk_disponibilidade check (disponibilidade IN ('DISPONIVEL', 'ALUGADO', 'RESERVADO')),
     constraint fk_apartamento_usuario foreign key (cpf_usuario)
         references usuario(cpf)
-        on delete restrict
+        on delete set null
 );
+
+-- Atualiza a chave estrangeira também em bancos já criados.
+alter table apartamento
+    drop foreign key fk_apartamento_usuario,
+    add constraint fk_apartamento_usuario foreign key (cpf_usuario)
+        references usuario(cpf)
+        on delete set null;
 
 -- Usuario Leonardo: senha real de demonstracao = leonardo123
 -- Usuario Miltin: senha real de demonstracao = miltin123

@@ -3,23 +3,14 @@
 // CREATE - Cadastrar um novo apartamento
 function criarApartamento($conn, $categoria, $numero, $valor, $nome, $localidade, $tipo, $cpfUsuario = '')
 {
+    $cpfUsuario = $cpfUsuario === ''
+        ? 'NULL'
+        : "'$cpfUsuario'";
+
     $sql = "INSERT INTO apartamento (categoria, numero, valor, nome, localidade, tipo, cpf_usuario)
-            VALUES (?, ?, ?, ?, ?, ?, ?)";
-    $stmt = mysqli_prepare($conn, $sql);
+            VALUES ('$categoria', " . (int) $numero . ", " . (float) $valor . ", '$nome', '$localidade', '$tipo', $cpfUsuario)";
 
-    if (!$stmt) {
-        return false;
-    }
-
-    if ($cpfUsuario === '') {
-        $cpfUsuario = null;
-    }
-
-    mysqli_stmt_bind_param($stmt, "sidssss", $categoria, $numero, $valor, $nome, $localidade, $tipo, $cpfUsuario);
-    $resultado = mysqli_stmt_execute($stmt);
-    mysqli_stmt_close($stmt);
-
-    return $resultado;
+    return mysqli_query($conn, $sql);
 }
 
 // READ - Listar todos os apartamentos
@@ -53,92 +44,53 @@ function buscarApartamentoPorId($conn, $id)
 {
     $sql = "SELECT id, categoria, numero, valor, nome, localidade, tipo, cpf_usuario, disponibilidade
             FROM apartamento
-            WHERE id = ?";
-    $stmt = mysqli_prepare($conn, $sql);
+            WHERE id = " . (int) $id;
+    $resultado = mysqli_query($conn, $sql);
 
-    if (!$stmt) {
+    if (!$resultado) {
         return false;
     }
 
-    mysqli_stmt_bind_param($stmt, "i", $id);
-
-    if (!mysqli_stmt_execute($stmt)) {
-        mysqli_stmt_close($stmt);
-        return false;
-    }
-
-    $resultado = mysqli_stmt_get_result($stmt);
-    $apartamento = $resultado ? mysqli_fetch_assoc($resultado) : false;
-    mysqli_stmt_close($stmt);
-
-    return $apartamento;
+    return mysqli_fetch_assoc($resultado);
 }
 
 // UPDATE - Atualizar os dados de um apartamento pelo ID
 function atualizarApartamento($conn, $id, $categoria, $numero, $valor, $nome, $localidade, $tipo, $cpfUsuario)
 {
+    $cpfUsuario = $cpfUsuario === ''
+        ? 'NULL'
+        : "'$cpfUsuario'";
+
     $sql = "UPDATE apartamento
-            SET categoria = ?,
-                numero = ?,
-                valor = ?,
-                nome = ?,
-                localidade = ?,
-                tipo = ?,
-                cpf_usuario = ?,
-                disponibilidade = IF(? IS NULL, 'DISPONIVEL', disponibilidade)
-            WHERE id = ?";
-    $stmt = mysqli_prepare($conn, $sql);
+            SET categoria = '$categoria',
+                numero = " . (int) $numero . ",
+                valor = " . (float) $valor . ",
+                nome = '$nome',
+                localidade = '$localidade',
+                tipo = '$tipo',
+                cpf_usuario = $cpfUsuario,
+                disponibilidade = IF($cpfUsuario IS NULL, 'DISPONIVEL', disponibilidade)
+            WHERE id = " . (int) $id;
 
-    if (!$stmt) {
-        return false;
-    }
-
-    if ($cpfUsuario === '') {
-        $cpfUsuario = null;
-    }
-
-    mysqli_stmt_bind_param(
-        $stmt,
-        "sidsssssi",
-        $categoria,
-        $numero,
-        $valor,
-        $nome,
-        $localidade,
-        $tipo,
-        $cpfUsuario,
-        $cpfUsuario,
-        $id
-    );
-    $resultado = mysqli_stmt_execute($stmt);
-    mysqli_stmt_close($stmt);
-
-    return $resultado;
+    return mysqli_query($conn, $sql);
 }
 
 // UPDATE - Associar um apartamento disponível ao usuário
 function reservarApartamento($conn, $id, $cpfUsuario)
 {
     $sql = "UPDATE apartamento
-            SET cpf_usuario = ?,
+            SET cpf_usuario = '$cpfUsuario',
                 disponibilidade = CASE
                     WHEN tipo = 'ALUGUEL' THEN 'ALUGADO'
                     ELSE 'RESERVADO'
                 END
-            WHERE id = ?
+            WHERE id = " . (int) $id . "
                 AND cpf_usuario IS NULL
                 AND disponibilidade = 'DISPONIVEL'";
-    $stmt = mysqli_prepare($conn, $sql);
 
-    if (!$stmt) {
-        return false;
-    }
+    $resultado = mysqli_query($conn, $sql);
 
-    mysqli_stmt_bind_param($stmt, "si", $cpfUsuario, $id);
-    $resultado = mysqli_stmt_execute($stmt) && mysqli_stmt_affected_rows($stmt) === 1;
-    mysqli_stmt_close($stmt);
-
-    return $resultado;
+    return $resultado && mysqli_affected_rows($conn) === 1;
 }
 
 // READ - Listar apartamentos reservados pelo usuário
@@ -146,32 +98,20 @@ function listarApartamentosDoUsuario($conn, $cpfUsuario)
 {
     $sql = "SELECT id, categoria, numero, valor, nome, localidade, tipo, disponibilidade
             FROM apartamento
-            WHERE cpf_usuario = ?
+            WHERE cpf_usuario = '$cpfUsuario'
                 AND disponibilidade IN ('ALUGADO', 'RESERVADO')
             ORDER BY id";
-    $stmt = mysqli_prepare($conn, $sql);
+    $resultado = mysqli_query($conn, $sql);
 
-    if (!$stmt) {
+    if (!$resultado) {
         return false;
     }
 
-    mysqli_stmt_bind_param($stmt, "s", $cpfUsuario);
-
-    if (!mysqli_stmt_execute($stmt)) {
-        mysqli_stmt_close($stmt);
-        return false;
-    }
-
-    $resultado = mysqli_stmt_get_result($stmt);
     $apartamentos = [];
 
-    if ($resultado) {
-        while ($apartamento = mysqli_fetch_assoc($resultado)) {
-            $apartamentos[] = $apartamento;
-        }
+    while ($apartamento = mysqli_fetch_assoc($resultado)) {
+        $apartamentos[] = $apartamento;
     }
-
-    mysqli_stmt_close($stmt);
 
     return $apartamentos;
 }
@@ -179,17 +119,8 @@ function listarApartamentosDoUsuario($conn, $cpfUsuario)
 // DELETE - Remover um apartamento pelo ID
 function deletarApartamento($conn, $idInf)
 {
-    $id = $idInf;
-    $sql = "DELETE FROM apartamento WHERE id = ? AND cpf_usuario IS NULL";
-    $stmt = mysqli_prepare($conn, $sql);
+    $sql = "DELETE FROM apartamento WHERE id = " . (int) $idInf . " AND cpf_usuario IS NULL";
+    $resultado = mysqli_query($conn, $sql);
 
-    if (!$stmt) {
-        return false;
-    }
-
-    mysqli_stmt_bind_param($stmt, "i", $id);
-    $resultado = mysqli_stmt_execute($stmt) && mysqli_stmt_affected_rows($stmt) === 1;
-    mysqli_stmt_close($stmt);
-
-    return $resultado;
+    return $resultado && mysqli_affected_rows($conn) === 1;
 }

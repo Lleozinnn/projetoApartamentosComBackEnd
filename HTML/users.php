@@ -6,6 +6,33 @@ require_once "../PHP/conexao.php";
 require_once "../PHP/config.usuario.php";
 
 $paginaAtual = basename($_SERVER['PHP_SELF']);
+
+$mensagem = '';
+$tipoMensagem = '';
+
+if (isset($_GET['tipo'], $_GET['mensagem'])
+    && ($_GET['tipo'] === 'sucesso' || $_GET['tipo'] === 'erro')) {
+    $tipoMensagem = $_GET['tipo'];
+    $mensagem = $_GET['mensagem'];
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST'
+    && isset($_POST['acao'], $_POST['cpf'])
+    && $_POST['acao'] === 'excluir') {
+    if ($_POST['cpf'] === $_SESSION['usuario']['cpf']) {
+        header('Location: users.php?tipo=erro&mensagem=' . urlencode('Não é possível excluir a conta que está em uso.'));
+        exit;
+    }
+
+    if (deletarUsuario($conn, $_POST['cpf'])) {
+        header('Location: users.php?tipo=sucesso&mensagem=' . urlencode('Usuário excluído. Os apartamentos associados estão disponíveis novamente.'));
+        exit;
+    }
+
+    header('Location: users.php?tipo=erro&mensagem=' . urlencode('Não foi possível excluir o usuário.'));
+    exit;
+}
+
 $usuarios = listarUsuarios($conn);
 
 if ($usuarios === false) {
@@ -26,6 +53,15 @@ foreach ($usuarios as $usuario) {
     $nivel = $usuario['nivel'];
     $cpfUrl = $usuario['cpf'];
 
+    if ($cpf === $_SESSION['usuario']['cpf']) {
+        $botaoExcluir = '<button class="admin-action-button admin-action-delete" type="button" disabled title="Não é possível excluir a conta que está em uso.">Excluir</button>';
+    } else {
+        $botaoExcluir = '<form method="post" onsubmit="return confirm(\'Excluir este usuário e liberar seus apartamentos associados?\');">
+            <input type="hidden" name="cpf" value="' . $cpf . '">
+            <button class="admin-action-button admin-action-delete" type="submit" name="acao" value="excluir">Excluir</button>
+        </form>';
+    }
+
     $linhasUsuarios .= '<tr>
         <td>' . $nome . '</td>
         <td>' . $cpf . '</td>
@@ -33,7 +69,7 @@ foreach ($usuarios as $usuario) {
         <td>
             <div class="admin-actions">
                 <a class="admin-action-button" href="user-edit.php?cpf=' . $cpfUrl . '">Editar</a>
-                <button class="admin-action-button admin-action-delete" type="button" disabled>Excluir</button>
+                ' . $botaoExcluir . '
             </div>
         </td>
     </tr>';
@@ -104,6 +140,12 @@ if ($linhasUsuarios === '') {
                 </div>
                 <a class="admin-button admin-button-primary" href="register.php">Cadastrar usuário</a>
             </div>
+
+            <?php if ($mensagem !== ''): ?>
+                <div class="alert alert-<?php echo $tipoMensagem === 'sucesso' ? 'success' : 'danger'; ?>" role="alert">
+                    <?php echo $mensagem; ?>
+                </div>
+            <?php endif; ?>
 
             <div class="admin-stats" aria-label="Resumo de usuários">
                 <article class="admin-stat-card">
