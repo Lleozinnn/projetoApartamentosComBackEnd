@@ -1,64 +1,48 @@
-# 🏢 Projeto Apartamentos
+# Habitare — Apartamentos
 
-![Status](https://img.shields.io/badge/Status-Em%20Evolu%C3%A7%C3%A3o%20(2%C2%BA%20Per%C3%ADodo)-blue)
-![Curso](https://img.shields.io/badge/IFES-Sistemas%20para%20Internet-green)
-![Tecnologias](https://img.shields.io/badge/Stack-HTML5%20%7C%20CSS3%20%7C%20JavaScript-yellow)
+Aplicação web para consultar apartamentos disponíveis para venda e aluguel e administrar os cadastros de imóveis e usuários. O projeto é desenvolvido e mantido individualmente.
 
-Sistema web para gerenciamento, divulgação e consulta de apartamentos destinados à venda e locação, desenvolvido originalmente como **Trabalho Interdisciplinar do 1º período** do curso de **Tecnologia em Sistemas para Internet (TSI)** no **IFES — Campus Santa Teresa**, e atualmente em evolução contínua no **2º período**.
+## Funcionalidades
 
----
+### Área pública
 
-## 📌 Sobre o Projeto
+- Consultar apartamentos disponíveis.
+- Visualizar informações dos imóveis, como categoria, valor e localidade.
+- Criar uma conta usando CPF e senha; o cadastro verifica se o CPF já está registrado.
+- Entrar na conta e demonstrar interesse em um apartamento.
+- Consultar os apartamentos associados à própria conta.
 
-O **Projeto Apartamentos** centraliza o controle de imóveis disponíveis e oferece uma navegação intuitiva tanto para visitantes interessados quanto para administradores responsáveis pela gestão do catálogo e do estoque interno.
+### Área administrativa
 
-A primeira entrega consolidou os fundamentos de desenvolvimento front-end, manipulação do DOM, persistência no navegador (`Local Storage`) e controle de versão. Atualmente, o projeto é desenvolvido e mantido individualmente, com foco na expansão arquitetural e implementação de novos requisitos acadêmicos.
+- Cadastrar, editar e excluir apartamentos.
+- Associar apartamentos a usuários e atualizar sua disponibilidade.
+- Consultar, cadastrar, editar e excluir usuários.
+- Ao excluir um usuário, liberar os apartamentos associados.
 
----
+## Tecnologias
 
-## 🔄 Evolução e Versionamento
+- PHP
+- MySQL com `mysqli`
+- HTML5 e CSS3
+- JavaScript
+- Bootstrap 5
 
-Este repositório mantém o histórico unificado do projeto ao longo dos semestres:
+## Executar localmente
 
-* **`v1.0` (1º Período — Concluído):** Aplicação client-side desenvolvida com HTML5, CSS3 e JavaScript puro, utilizando `Local Storage` para persistência de dados e controle de sessão administrativa.
-* **`v2.0` (2º Período — Em desenvolvimento):** Evolução individual do sistema com foco na integração dos novos conteúdos do semestre *(ex.: refatoração modular, modelagem de dados e novas funcionalidades)*.
+1. Instale e inicie o Apache e o MySQL pelo XAMPP.
+2. Importe [`sql/schema.sql`](./sql/schema.sql) no MySQL para criar o banco e as tabelas.
+3. Confira as configurações de conexão em [`PHP/conexao.php`](./PHP/conexao.php) e ajuste-as para o seu ambiente.
+4. Acesse `http://localhost/projetoApartamentosComBackEnd/HTML/index.php` pelo navegador.
 
----
-
-## ✨ Funcionalidades
-
-### Área Pública (Usuários)
-* **Listagem de imóveis:** Exibição organizada dos apartamentos disponíveis para venda e aluguel.
-* **Pesquisa e filtragem:** Busca dinâmica por características e disponibilidade dos imóveis.
-* **Detalhes do apartamento:** Visualização completa de informações, fotos e especificações de cada unidade.
-* **Interface responsiva:** Layout adaptado para acesso em computadores, tablets e smartphones.
-
-### Área Administrativa
-* **Controle de acesso:** Autenticação básica para proteção das rotas e ações de gerenciamento.
-* **Gestão de apartamentos:** Cadastro, edição e controle dos imóveis exibidos no sistema.
-* **Controle de estoque:** Cadastro e gerenciamento de produtos e insumos vinculados à administração.
-* **Persistência local (v1.0):** Armazenamento de dados diretamente no navegador via `Local Storage`.
-
----
-
-## 🛠️ Tecnologias e Ferramentas
-
-| Categoria | Tecnologias |
-| :--- | :--- |
-| **Front-end** | HTML5, CSS3, JavaScript (ES6+) |
-| **Armazenamento (v1.0)** | Web Storage API (`Local Storage`) |
-| **Versionamento** | Git e GitHub |
-| **Gestão de Tarefas** | Trello |
-
----
-
-## 📂 Estrutura de Diretórios
+## Estrutura
 
 ```text
-projetoApartamentos/
-├── css/          # Folhas de estilo e regras de responsividade
-├── img/          # Imagens dos imóveis, ícones e recursos visuais
-├── js/           # Lógica da aplicação, filtros, autenticação e Local Storage
-├── pages/        # Páginas internas (detalhes, login e painel administrativo)
-├── index.php     # Página inicial e vitrine principal de apartamentos
-└── README.md     # Documentação do projeto
+projetoApartamentosComBackEnd/
+├── HTML/       # Páginas públicas e administrativas
+├── PHP/        # Conexão, sessão e funções de acesso a dados
+├── assets/     # Imagens, ícones, vídeos e outros recursos
+├── css/        # Estilos das páginas
+├── js/         # Scripts do projeto
+├── sql/        # Esquema e dados iniciais do banco
+└── README.md
+```
