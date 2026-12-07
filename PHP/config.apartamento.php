@@ -1,17 +1,21 @@
 <?php
 
 // CREATE - Cadastrar um novo apartamento
-function criarApartamento($conn, $categoria, $numero, $valor, $nome, $localidade, $tipo)
+function criarApartamento($conn, $categoria, $numero, $valor, $nome, $localidade, $tipo, $cpfUsuario = '')
 {
-    $sql = "INSERT INTO apartamento (categoria, numero, valor, nome, localidade, tipo)
-            VALUES (?, ?, ?, ?, ?, ?)";
+    $sql = "INSERT INTO apartamento (categoria, numero, valor, nome, localidade, tipo, cpf_usuario)
+            VALUES (?, ?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($conn, $sql);
 
     if (!$stmt) {
         return false;
     }
 
-    mysqli_stmt_bind_param($stmt, "sidsss", $categoria, $numero, $valor, $nome, $localidade, $tipo);
+    if ($cpfUsuario === '') {
+        $cpfUsuario = null;
+    }
+
+    mysqli_stmt_bind_param($stmt, "sidssss", $categoria, $numero, $valor, $nome, $localidade, $tipo, $cpfUsuario);
     $resultado = mysqli_stmt_execute($stmt);
     mysqli_stmt_close($stmt);
 
