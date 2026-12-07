@@ -1,14 +1,17 @@
 <?php
+// Verifica o acesso administrativo e carrega as funções usadas nesta página.
 require_once "../PHP/sessao.php";
 exigirAdministrador();
 require_once "../PHP/config.php";
 require_once "../PHP/conexao.php";
 require_once "../PHP/config.apartamento.php";
 
+// Guarda o nome da página e prepara as variáveis para possíveis mensagens.
 $paginaAtual = basename($_SERVER['PHP_SELF']);
 $mensagem = '';
 $tipoMensagem = '';
 
+// Mostra apenas mensagens reconhecidas, enviadas após uma ação na listagem.
 if (isset($_GET['tipo'], $_GET['mensagem'])) {
     if ($_GET['tipo'] === 'sucesso' || $_GET['tipo'] === 'erro') {
         $tipoMensagem = $_GET['tipo'];
@@ -16,12 +19,14 @@ if (isset($_GET['tipo'], $_GET['mensagem'])) {
     }
 }
 
+// Busca os imóveis que serão exibidos na tabela e interrompe se a consulta falhar.
 $apartamentos = listarApartamentos($conn);
 
 if ($apartamentos === false) {
     die('Erro ao consultar apartamentos: ' . mysqli_error($conn));
 }
 
+// Monta o HTML das linhas da tabela a partir dos apartamentos encontrados.
 $linhasApartamentos = '';
 
 foreach ($apartamentos as $apartamento) {
@@ -35,12 +40,14 @@ foreach ($apartamentos as $apartamento) {
     $valor = $apartamento['valor'];
     $cpfUsuario = $apartamento['cpf_usuario'] ? $apartamento['cpf_usuario'] : 'Não associado';
 
+    // Impede a exclusão quando o imóvel está associado a um usuário.
     if ($podeExcluir) {
         $botaoExcluir = '<a class="admin-action-button admin-action-delete" href="apartment-edit.php?acao=excluir&id=' . $id . '">Excluir</a>';
     } else {
         $botaoExcluir = '<button class="admin-action-button admin-action-delete" type="button" disabled title="Não é possível excluir: há um usuário associado.">Excluir</button>';
     }
 
+    // Junta os dados do imóvel e as ações em uma linha da tabela.
     $linhasApartamentos .= '<tr>
         <td>' . $id . '</td>
         <td>' . $nome . '</td>
@@ -57,9 +64,9 @@ foreach ($apartamentos as $apartamento) {
             </div>
         </td>
     </tr>';
-
 }
 
+// Exibe uma mensagem no lugar das linhas quando ainda não há imóveis cadastrados.
 if ($linhasApartamentos === '') {
     $linhasApartamentos = '<tr>
         <td class="admin-empty-state" colspan="9">
@@ -84,6 +91,7 @@ if ($linhasApartamentos === '') {
 
 <body>
     <?php
+    // Exibe o cabeçalho compartilhado e marca esta página como administrativa.
     mostrarHeader($paginaAtual, true);
     ?>
     <main class="admin-page">
@@ -126,7 +134,10 @@ if ($linhasApartamentos === '') {
                 <a class="admin-button admin-button-primary" href="apartment.php">Cadastrar apartamento</a>
             </div>
 
-            <?php if ($mensagem !== ''): ?>
+            <?php
+            // Exibe o retorno da última ação e escolhe a cor de acordo com o resultado.
+            if ($mensagem !== ''):
+            ?>
                 <div id="mensagem-retorno"
                     class="alert alert-<?php echo $tipoMensagem === 'sucesso' ? 'success' : 'danger'; ?> alert-dismissible fade show"
                     role="alert">
@@ -162,14 +173,20 @@ if ($linhasApartamentos === '') {
                             </tr>
                         </thead>
                         <tbody>
-                            <?php echo $linhasApartamentos; ?>
+                            <?php
+                            // Insere as linhas HTML preparadas para os apartamentos.
+                            echo $linhasApartamentos;
+                            ?>
                         </tbody>
                     </table>
                 </div>
             </section>
         </section>
     </main>
-    <?php mostrarFooter(); ?>
+    <?php
+    // Exibe o rodapé compartilhado do site.
+    mostrarFooter();
+    ?>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
