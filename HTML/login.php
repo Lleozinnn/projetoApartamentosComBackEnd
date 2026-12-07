@@ -85,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <input type="password" placeholder="Informe sua senha Habitare" required
                         name="senha" id="senha">
                 </div>
-                <button type="submit">Entrar</button>
+                <button id="btEntrar" type="submit">Entrar</button>
                 <a href="register.php">Não possuo a conta Habitare</a>
             </form>
         </section>

@@ -12,7 +12,7 @@ Sistema web para gerenciamento, divulgação e consulta de apartamentos destinad
 
 O **Projeto Apartamentos** centraliza o controle de imóveis disponíveis e oferece uma navegação intuitiva tanto para visitantes interessados quanto para administradores responsáveis pela gestão do catálogo e do estoque interno.
 
-A primeira entrega consolidou os fundamentos de desenvolvimento front-end, manipulação do DOM, persistência no navegador (`Local Storage`) e colaboração em equipe com controle de versão. No 2º período, o repositório passa a servir como base para a expansão arquitetural e implementação de novos requisitos acadêmicos.
+A primeira entrega consolidou os fundamentos de desenvolvimento front-end, manipulação do DOM, persistência no navegador (`Local Storage`) e controle de versão. Atualmente, o projeto é desenvolvido e mantido individualmente, com foco na expansão arquitetural e implementação de novos requisitos acadêmicos.
 
 ---
 
@@ -21,7 +21,7 @@ A primeira entrega consolidou os fundamentos de desenvolvimento front-end, manip
 Este repositório mantém o histórico unificado do projeto ao longo dos semestres:
 
 * **`v1.0` (1º Período — Concluído):** Aplicação client-side desenvolvida com HTML5, CSS3 e JavaScript puro, utilizando `Local Storage` para persistência de dados e controle de sessão administrativa.
-* **`v2.0` (2º Período — Em desenvolvimento):** Evolução do sistema com foco na integração dos novos conteúdos do semestre *(ex.: refatoração modular, modelagem de dados e novas funcionalidades — atualizar conforme o escopo da equipe)*.
+* **`v2.0` (2º Período — Em desenvolvimento):** Evolução individual do sistema com foco na integração dos novos conteúdos do semestre *(ex.: refatoração modular, modelagem de dados e novas funcionalidades)*.
 
 ---
 

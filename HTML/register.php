@@ -55,8 +55,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     mostrarHeader($paginaAtual);
     ?>
     <main>
-
-        <video src="../assets/videos/jardim_cadastro.mp4" muted autoplay loop></video>
+        <video class="register-background" src="../assets/videos/jardim_cadastro.mp4"
+            muted autoplay loop playsinline aria-hidden="true"></video>
         <section>
             <img src="../assets/pictures/jardim_cadastro.jpg" alt="Habitare Apartamentos">
             <article>
@@ -64,21 +64,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <p>Preencha o formulário a seguir e realize seu cadastro em instantes</p>
             </article>
 
-            <?php if ($mensagem !== ''): ?>
-                <div class="alert alert-<?php echo $tipoMensagem; ?>" role="alert">
-                    <?php echo $mensagem; ?>
-                </div>
-            <?php endif; ?>
-
             <form method="post">
+                <?php if ($mensagem !== ''): ?>
+                    <div class="register-alert alert alert-<?php echo $tipoMensagem; ?>" role="alert">
+                        <?php echo $mensagem; ?>
+                    </div>
+                <?php endif; ?>
                 <fieldset class="personalData">
                     <legend>Dados do usuário</legend>
-                    <div>
+                    <div class="field-name">
                         <label for="nome">Nome:</label>
                         <input id="nome" type="text" placeholder="Digite o nome" required name="nome" maxlength="100">
                     </div>
                     <div>
-                        <label for="cpf">CPF (11 dígitos, sem pontuação):</label>
+                        <label for="cpf">CPF:</label>
                         <input id="cpf" type="text" placeholder="Digite os 11 dígitos" required name="cpf"
                             inputmode="numeric" pattern="[0-9]{11}" maxlength="11">
                     </div>

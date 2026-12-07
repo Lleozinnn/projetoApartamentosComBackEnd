@@ -67,7 +67,7 @@ function mostrarFooter() {
                     </div>
                     <div>
                         <img src="../assets/icons/github.svg" alt="GitHub">
-                        <p><a href="https://github.com/gabrielwestfal">Gabriel Westfal</a> | <a href="https://github.com/Lleozinnn">Leonardo Beling</a></p>
+                        <p><a href="https://github.com/Lleozinnn">Leonardo Beling</a></p>
                     </div>
                 </article>
                 <article class="contato">

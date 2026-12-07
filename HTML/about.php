@@ -68,15 +68,6 @@
                 </p>
             </article>
 
-            <article class="card">
-                <h2 id="equipe">Membros do Grupo</h2>
-                <ul>
-                    <li>Fernando Gramelick</li>
-                    <li>Gabriel Westfal</li>
-                    <li>Leonardo Silva</li>
-                </ul>
-            </article>
-
         </section>
 
     </main>

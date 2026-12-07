@@ -1,140 +1,147 @@
-@import url('https://fonts.googleapis.com/css2?family=Ms+Madi&display=swap');
-
-:root {
-    /* Cores de Marca (Baseadas no Logo) */
-    --brand-primary: #2d5a27;
-    /* Verde assinatura profundo (sofisticado) */
-    --brand-secondary: #c2a649;
-    /* Dourado/Bege elegante para destaques */
-    --brand-light: #f4f6f0;
-    /* Off-white esverdeado muito claro (fundos principais) */
-
-    /* Fundos Alternativos (Para criar ritmo visual entre as seções de 100vh) */
-    --bg-dark: #1b3318;
-    /* Verde ultra-escuro para seções de grande impacto */
-    --bg-card: #ffffff;
-    /* Branco puro para destacar os cards do fundo */
-
-    /* Cores de Texto */
-    --text-main: #1c2b19;
-    /* Verde quase preto para máxima legibilidade */
-    --text-muted: #556b52;
-    /* Verde acinzentado para parágrafos e subtítulos */
-    --text-light: #ffffff;
-    /* Texto branco para fundos escuros */
-
-    /* Elementos Interativos e Bordas */
-    --border-color: #e2e8e0;
-    /* Linhas e bordas sutis */
-    --cta-hover: #22451d;
-    /* Variação do verde para estados de hover */
-}
-
 main {
     min-height: 100vh;
-    display: grid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: relative;
-    z-index: 0;
-    grid-template-columns: minmax(30px, auto) 1fr minmax(30px, auto);
-    grid-template-rows: 150px 1fr 150px;
+    box-sizing: border-box;
+    padding: 110px 44px 40px;
+    isolation: isolate;
 }
 
-video {
+.register-background {
     position: absolute;
-    z-index: 1;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     filter: blur(5px);
-    height: 100%;
-    width: 100%;
 }
 
-main section {
-    box-shadow: -2px -2px 40px 5px black;
+main > section {
+    position: relative;
     z-index: 2;
-    align-self: center;
-    justify-self: center;
-    grid-column: 2;
-    grid-row: 2;
+    width: 100%;
+    max-width: 1100px;
     display: grid;
-    grid-row: 2;
-    grid-template-columns: 1.5fr 2fr;
-    grid-template-rows: auto 1fr;
-    gap: 10px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto;
+    align-content: start;
     background-color: var(--bg-card);
     border-radius: 20px;
-    align-self: center;
-    justify-self: center;
-    max-width: 1100px;
+    box-shadow: 0 20px 50px #1b331826;
+    overflow: hidden;
 }
 
-main section img {
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-    grid-row: span 2;
+main > section img {
     grid-column: 1;
-    border-top-left-radius: 15px;
-    border-bottom-left-radius: 15px;
-    mask-image: linear-gradient(to right, black 60%, transparent 100%);
+    grid-row: 1 / 3;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: 590px;
+    object-fit: cover;
 }
 
-main section article {
-    grid-row: 1;
+main > section article {
     grid-column: 2;
-    padding: 20px;
+    grid-row: 1;
+    padding: 24px 32px 12px;
     text-align: center;
 }
 
-main section form {
-    grid-row: 2;
+main > section article h1 {
+    margin: 0 0 8px;
+    color: var(--text-main);
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+main > section article p {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+.register-alert {
+    margin: 0;
+}
+
+main > section form {
     grid-column: 2;
+    grid-row: 2;
     display: grid;
-    padding: 20px;
-    grid-template-columns: 100%;
-    gap: 20px;
+    gap: 10px;
+    padding: 4px 32px 20px;
 }
 
 .personalData {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    border: 2px solid var(--brand-primary);
-    border-radius: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background-color: #fafbf8;
 }
-form fieldset {
-    padding: 20px;
+
+.personalData legend {
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0 8px;
+    color: var(--text-main);
+    font-weight: 600;
 }
-.personalData div {
+
+.personalData > div {
     display: grid;
+    gap: 6px;
+    min-width: 0;
 }
 
-.personalData div input,
-.personalData div select {
-    font-size: 1.2em;
-    border: 1px solid var(--brand-primary);
+.personalData .field-name,
+.personalData .role-default {
+    grid-column: 1 / -1;
+}
+
+.personalData label,
+.role-default span {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.personalData div input {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1px solid var(--border-color);
     border-radius: 10px;
-    padding: 10px;
+    background-color: var(--brand-light);
+    color: var(--text-main);
+    font: inherit;
 }
 
-.personalData div label {
-    font-size: 0.9em;
+.personalData div input:focus {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 1px;
 }
 
 .personalData .role-default {
-    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 4px 12px;
-    padding: 14px 16px;
+    padding: 10px 14px;
     border: 1px solid var(--border-color);
     border-radius: 12px;
     background-color: var(--brand-light);
 }
 
-.role-default span,
 .role-default small {
     grid-column: 1;
+    color: var(--text-muted);
 }
 
 .role-default strong {
@@ -144,59 +151,70 @@ form fieldset {
     border-radius: 999px;
     background-color: var(--brand-primary);
     color: var(--text-light);
-    font-size: 0.8em;
+    font-size: 0.8rem;
     letter-spacing: 0.04em;
 }
 
-p,
-a,
-label,
-legend {
-    color: var(--text-muted)
-}
-
-legend {
-    float: none;
-    width: auto;
-    font-weight: 500;
-    padding: 10px;
-    margin-left: 10px;
-}
-
-form button {
-    border: 2px solid var(--border-color);
+main > section form button {
+    width: 100%;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 10px;
     background-color: var(--brand-primary);
     color: var(--text-light);
-    border-radius: 15px;
-    font-size: 1.1em;
-    padding: 10px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
 }
 
-h1 {
-    color: var(--text-main);
-    margin: 0;
-    margin-top: 10px;
-    font-size: 3em;
+main > section form button:hover {
+    background-color: var(--cta-hover);
+    transform: translateY(-1px);
 }
 
-a {
-    text-decoration: none;
-    align-self: center;
+main > section form a {
     justify-self: end;
-}
-@media (max-width: 768px) {
-    .personalData {
-        display: flex;
-        flex-direction: column;
-    }
+    color: var(--brand-primary);
+    text-decoration: none;
 }
 
-@media (max-width: 1150px) {
-    main section img {
+main > section form a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 850px) {
+    main {
+        padding: 100px 16px 36px;
+    }
+
+    main > section {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    main > section img {
         display: none;
     }
-    main section {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr;
+
+    main > section article,
+    .register-alert,
+    main > section form {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 560px) {
+    main > section article {
+        padding: 20px 16px 12px;
+    }
+
+    main > section form {
+        padding: 4px 16px 18px;
+    }
+
+    .personalData {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding: 10px;
     }
 }
