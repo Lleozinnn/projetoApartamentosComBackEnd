@@ -1,4 +1,6 @@
 <?php
+// Arquivo com a função de exigência de login de administrador
+// para acessar determinadas partes do sistema
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

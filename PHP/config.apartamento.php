@@ -1,5 +1,5 @@
 <?php
-
+// Arquivo com o CRUD de apartamentos
 // CREATE - Cadastrar um novo apartamento
 function criarApartamento($conn, $categoria, $numero, $valor, $nome, $localidade, $tipo, $cpfUsuario = '')
 {

@@ -1,3 +1,5 @@
+drop database if exists belingApartamentos;
+
 create database if not exists belingApartamentos;
 
 use belingApartamentos;
