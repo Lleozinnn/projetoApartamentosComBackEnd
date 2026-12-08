@@ -1,4 +1,5 @@
 <?php
+// Arquivo com o crud de usuários do sistema
 
 // CREATE - Cadastrar um novo usuário
 function criarUsuario($conn, $nome, $cpf, $nivel, $senha)

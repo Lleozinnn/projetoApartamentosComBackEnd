@@ -1,5 +1,5 @@
 <?php
-
+// Arquivo com funções de criação do header e footer do site
 function mostrarHeader ($paginaAtual, $logado = null) {
     if ($logado === null) {
         $logado = isset($_SESSION['usuario']);

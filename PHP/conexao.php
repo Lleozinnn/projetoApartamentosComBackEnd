@@ -1,5 +1,5 @@
 <?php
-
+// Arquivo de conexão com o banco de dados
 $host = 'localhost';
 $usuarioBanco = 'root';
 $senhaBanco = '0000';
